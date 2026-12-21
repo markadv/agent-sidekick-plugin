@@ -154,7 +154,7 @@ chmod 755 "$case3/shim/uname"
 run_launcher "$case3" "$case3/shim:$PATH"
 [ "$run_status" -eq 1 ] || fail "unsupported exited $run_status"
 [ ! -s "$case3/stdout" ] || fail "unsupported stdout"
-[ "$(cat "$case3/stderr")" = "agent-sidekick: unsupported system FreeBSD amd64; supported: macOS arm64/x86_64, Linux arm64/x86_64, Windows x86_64" ] || fail "unsupported stderr"
+[ "$(cat "$case3/stderr")" = "agent-sidekick: unsupported system FreeBSD amd64; supported: macOS arm64/x86_64, Linux arm64/x86_64" ] || fail "unsupported stderr"
 passed=$((passed + 1))
 
 case4=$tmp_root/case4

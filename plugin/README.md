@@ -15,4 +15,4 @@ Or in two steps:
 
 On first start the plugin downloads the sidekick binary for your platform from the project's GitHub release and checks it against the SHA-256 pinned in `sidekick-pin.json`. The agent CLIs it drives are your own: it finds them on your `PATH`.
 
-The Windows `.cmd` launcher is untested: there is no Windows machine, so it is built and tested only on CI.
+The plugin runs on macOS and Linux only. Windows has no launcher yet: the release still ships a Windows binary, built and tested on CI, which you can run from the release page.
