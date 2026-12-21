@@ -2,10 +2,16 @@
   "name": "agent-sidekick",
   "version": "0.0.0",
   "description": "Delegate work to other coding agent CLIs through the Agent Sidekick MCP server",
+  "author": {
+    "name": "Mark Timothy Advento"
+  },
+  "license": "MIT",
   "mcpServers": {
     "agent-sidekick": {
       "command": "${CLAUDE_PLUGIN_ROOT}/bin/agent-sidekick",
-      "args": ["connect"],
+      "args": [
+        "connect"
+      ],
       "env": {
         "AGENT_SIDEKICK_STATE_DIR": "${CLAUDE_PLUGIN_DATA}/state",
         "AGENT_SIDEKICK_BIN_DIR": "${CLAUDE_PLUGIN_DATA}/sidekick"

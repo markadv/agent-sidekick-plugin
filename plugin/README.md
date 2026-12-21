@@ -1,6 +1,12 @@
 # Agent Sidekick plugin
 
-Install in Claude Code:
+Install in Claude Code 2.1.275 or later in one step:
+
+```
+/plugin install agent-sidekick --marketplace markadv/agent-sidekick-plugin
+```
+
+Or in two steps:
 
 ```
 /plugin marketplace add markadv/agent-sidekick-plugin
