@@ -1,0 +1,14 @@
+{
+  "name": "agent-sidekick",
+  "description": "Agent Sidekick MCP server for Claude Code",
+  "owner": {
+    "name": "markadv"
+  },
+  "plugins": [
+    {
+      "name": "agent-sidekick",
+      "source": "./plugin",
+      "description": "Delegate work to other coding agent CLIs through the Agent Sidekick MCP server"
+    }
+  ]
+}
