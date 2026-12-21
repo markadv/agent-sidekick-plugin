@@ -1,6 +1,6 @@
 {
   "name": "agent-sidekick",
-  "version": "0.2.0-rc.2",
+  "version": "0.2.0-rc.3",
   "description": "Delegate work to other coding agent CLIs through the Agent Sidekick MCP server",
   "author": {
     "name": "Mark Timothy Advento"
