@@ -1,0 +1,77 @@
+#!/bin/sh
+set -eu
+
+system=$(uname -s)
+machine=$(uname -m)
+
+case $system/$machine in
+  Darwin/arm64) triple=aarch64-apple-darwin ;;
+  Darwin/x86_64) triple=x86_64-apple-darwin ;;
+  Linux/aarch64) triple=aarch64-unknown-linux-musl ;;
+  Linux/x86_64) triple=x86_64-unknown-linux-musl ;;
+  *)
+    printf 'agent-sidekick: unsupported system %s %s; supported: macOS arm64/x86_64, Linux arm64/x86_64, Windows x86_64\n' "$system" "$machine" >&2
+    exit 1
+    ;;
+esac
+
+pin_file=$(dirname "$0")/../sidekick-pin.json
+version=$(sed -n 's/^  "version": "\([^"]*\)",$/\1/p' "$pin_file")
+release_url=$(sed -n 's/^  "release_url": "\([^"]*\)",$/\1/p' "$pin_file")
+pin_hash=$(sed -n "s/^  \"$triple\": \"\([^\"]*\)\".*$/\1/p" "$pin_file")
+
+pin_valid=yes
+if [ "${#pin_hash}" -ne 64 ]; then
+  pin_valid=no
+fi
+case $pin_hash in
+  *[!0-9a-f]*) pin_valid=no ;;
+esac
+if [ "$pin_hash" = "0000000000000000000000000000000000000000000000000000000000000000" ]; then
+  pin_valid=no
+fi
+if [ "$pin_valid" = no ]; then
+  printf 'agent-sidekick: no valid pin for %s\n' "$triple" >&2
+  exit 1
+fi
+
+bin_dir=$AGENT_SIDEKICK_BIN_DIR
+binary=$bin_dir/$version/agent-sidekick
+
+if [ ! -f "$binary" ]; then
+  mkdir -p "$bin_dir"
+  archive=$bin_dir/.download.tar.gz
+  if ! curl -fsSL "$release_url/agent-sidekick-$version-$triple.tar.gz" -o "$archive"; then
+    rm -f "$archive"
+    exit 1
+  fi
+
+  if command -v sha256sum >/dev/null 2>&1; then
+    hash_output=$(sha256sum "$archive")
+  else
+    hash_output=$(shasum -a 256 "$archive")
+  fi
+  actual_hash=${hash_output%% *}
+
+  if [ "$actual_hash" != "$pin_hash" ]; then
+    rm -f "$archive"
+    printf 'agent-sidekick: SHA-256 mismatch for %s\n' "$triple" >&2
+    exit 1
+  fi
+
+  unpack_dir=$bin_dir/.unpack
+  rm -rf "$unpack_dir"
+  mkdir -p "$unpack_dir" "$bin_dir/$version"
+  tar -xzf "$archive" -C "$unpack_dir"
+  mv "$unpack_dir/agent-sidekick-$version-$triple/agent-sidekick" "$binary"
+  rm -rf "$unpack_dir"
+  rm -f "$archive"
+
+  for old_version in "$bin_dir"/*; do
+    [ -d "$old_version" ] || continue
+    [ "$old_version" != "$bin_dir/$version" ] || continue
+    rm -rf "$old_version"
+  done
+fi
+
+exec "$binary" "$@"
