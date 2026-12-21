@@ -18,6 +18,10 @@ esac
 pin_file=$(dirname "$0")/../sidekick-pin.json
 version=$(sed -n 's/^  "version": "\([^"]*\)",$/\1/p' "$pin_file")
 release_url=$(sed -n 's/^  "release_url": "\([^"]*\)",$/\1/p' "$pin_file")
+if [ -z "$version" ] || [ -z "$release_url" ]; then
+  printf 'agent-sidekick: sidekick-pin.json must define version and release_url\n' >&2
+  exit 1
+fi
 pin_hash=$(sed -n "s/^  \"$triple\": \"\([^\"]*\)\".*$/\1/p" "$pin_file")
 
 pin_valid=yes
@@ -40,9 +44,10 @@ binary=$bin_dir/$version/agent-sidekick
 
 if [ ! -f "$binary" ]; then
   mkdir -p "$bin_dir"
-  archive=$bin_dir/.download.tar.gz
-  if ! curl -fsSL "$release_url/agent-sidekick-$version-$triple.tar.gz" -o "$archive"; then
-    rm -f "$archive"
+  work_dir=$(mktemp -d "$bin_dir/.work.XXXXXX")
+  trap 'rm -rf "$work_dir"' 0
+  archive=$work_dir/download.tar.gz
+  if ! curl -fsSL --proto '=https' --proto-redir '=https' "$release_url/agent-sidekick-$version-$triple.tar.gz" -o "$archive"; then
     exit 1
   fi
 
@@ -54,18 +59,15 @@ if [ ! -f "$binary" ]; then
   actual_hash=${hash_output%% *}
 
   if [ "$actual_hash" != "$pin_hash" ]; then
-    rm -f "$archive"
     printf 'agent-sidekick: SHA-256 mismatch for %s\n' "$triple" >&2
     exit 1
   fi
 
-  unpack_dir=$bin_dir/.unpack
-  rm -rf "$unpack_dir"
+  unpack_dir=$work_dir/unpack
   mkdir -p "$unpack_dir" "$bin_dir/$version"
   tar -xzf "$archive" -C "$unpack_dir"
   mv "$unpack_dir/agent-sidekick-$version-$triple/agent-sidekick" "$binary"
-  rm -rf "$unpack_dir"
-  rm -f "$archive"
+  rm -rf "$work_dir"
 
   for old_version in "$bin_dir"/*; do
     [ -d "$old_version" ] || continue
