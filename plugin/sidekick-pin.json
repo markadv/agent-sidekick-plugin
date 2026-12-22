@@ -1,9 +1,9 @@
 {
-  "version": "v0.2.0-rc.3",
-  "release_url": "https://github.com/markadv/agent-sidekick/releases/download/v0.2.0-rc.3",
-  "aarch64-apple-darwin": "47a4c91c3b3b342b2ce465f93f0e88419415f6f7c37240e1c307ae438fe7e5f6",
-  "x86_64-apple-darwin": "c62a83179758db9ae7f84a03e8a32b87602a5f05c8b1ccf380c787c856ece846",
-  "x86_64-unknown-linux-musl": "51452a0da9652bbcaddc1a57de5a592d8c6474b07ac4bfdd3a4de1eb1eb378c3",
-  "aarch64-unknown-linux-musl": "38ac89c18d14a6fad1427195bc6cd533839e189f2ce8697878e55191d4d9c6ef",
-  "x86_64-pc-windows-msvc": "ad701715c14cb93f3eec72fa5eecb0318c84c0dd4854f75d02a2574cdd395e88"
+  "version": "v0.2.0-rc.4",
+  "release_url": "https://github.com/markadv/agent-sidekick/releases/download/v0.2.0-rc.4",
+  "aarch64-apple-darwin": "105129d6f76459741b756ad34c3f1e8372bd47872fb2d60b5503d66005bc85f7",
+  "x86_64-apple-darwin": "3334db7c7ba15189ab18fe5eb3d8336d8770ee8e611ae800bf45a33349d56e31",
+  "x86_64-unknown-linux-musl": "99fe0a0a1fe255cd22d2dcc833400a5adb76ba4a0205e09b5be7052db7f1d0dd",
+  "aarch64-unknown-linux-musl": "174497beabac4e2be62fe651b3b982203ef78cf01876083409bcb5de3944e12e",
+  "x86_64-pc-windows-msvc": "aef349515b3e514907dbe73aa7b4d2d45d95c5dae6bc0c43addfa91973c7b960"
 }
